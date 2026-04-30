@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "Score": {
+      "title": "Player Score",
+      "description": "A record of a player's achievement in the game.",
+      "type": "object",
+      "properties": {
+        "playerName": {
+          "type": "string",
+          "description": "The name or alias of the player."
+        },
+        "score": {
+          "type": "integer",
+          "description": "The numeric score achieved."
+        },
+        "character": {
+          "type": "string",
+          "enum": ["Naruto", "Sasuke", "Sakura"],
+          "description": "The character used to achieve the score."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the score was recorded."
+        }
+      },
+      "required": ["playerName", "score", "character", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{scoreId}": {
+      "schema": "Score",
+      "description": "Collection of global high scores."
+    }
+  }
+}

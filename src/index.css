@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arcade: "Press Start 2P", system-ui, sans-serif;
+  
+  --color-naruto-orange: #ff9100;
+  --color-naruto-blue: #002b5c;
+  --color-naruto-red: #c40000;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white overflow-hidden m-0 p-0;
+    font-family: var(--font-arcade);
+  }
+}
+
+/* CRT Scanline Effect */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.15) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  z-index: 999;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+.flicker {
+  animation: flicker-key 0.1s infinite;
+}
+
+@keyframes flicker-key {
+  0% { opacity: 0.1; }
+  50% { opacity: 0.15; }
+  100% { opacity: 0.1; }
+}
+
+.arcade-text-shadow {
+  text-shadow: 4px 4px 0px var(--color-naruto-blue), -2px -2px 0px var(--color-naruto-red);
+}
+
+.arcade-card {
+  @apply border-4 border-naruto-orange bg-naruto-blue/40 p-4 relative overflow-hidden;
+  box-shadow: 8px 8px 0px #000;
+}
+
+.ninja-gradient {
+  background: linear-gradient(135deg, var(--color-naruto-orange) 0%, #ff5d00 100%);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  animation: marquee 20s linear infinite;
+}
